@@ -1,3 +1,211 @@
+# RUBY->CREATE A NEW STRING COPIES OF GIVEN STRING
+
+def string_copies(str, n)
+  return "Invalid input" if n < 0
+  return (Array.new(n, str)).join(" ")   
+end
+
+print "Enter a string: "
+input_str = gets.chomp
+
+print "Enter a non-negative integer: "
+n = gets.to_i
+
+result = string_copies(input_str, n)
+puts "Result: #{result}"
+
+                #RADIUS OF A CIRCLE
+
+print "Enter radius: "
+radius = gets.to_f
+
+perimeter = 2 * Math::PI * radius
+area = Math::PI * radius * radius
+
+puts "Perimeter: #{perimeter.round(2)}"
+puts "Area: #{area.round(2)}"
+
+                        #3)FIRST NAME LAST NAME REVERSE ORDER WITH SPACES
+print "Enter your first name: "
+first_name = gets.chomp
+
+print "Enter your last name: "
+last_name = gets.chomp
+
+full_name = first_name + last_name
+
+result = full_name.reverse.chars.join(" ")
+
+puts "Reversed: #{result}"
+
+                #4)extension of file name
+
+print "Enter a filename: "
+f_name = gets.chomp
+
+extension = File.extname(f_name)
+
+full_path = File.expand_path(f_name)
+
+if File.exist?(f_name)
+  status = "File exists"
+else
+  status = "File does not exist"
+end
+
+puts "File name: #{f_name}"
+puts "File extension: #{extension}"
+puts status
+puts "File path: #{full_path}"
+
+                #5)greatest of three numbers
+puts "Enter three numbers:"
+a = gets.to_i
+b = gets.to_i
+c = gets.to_i
+
+if a == b && b == c
+  puts "All numbers are equal."
+elsif a == b && a > c
+  puts "#{a} and #{b} are equal and greatest."
+elsif a == c && a > b
+  puts "#{a} and #{c} are equal and greatest."
+elsif b == c && b > a
+  puts "#{b} and #{c} are equal and greatest."
+elsif a > b && a > c
+  puts "#{a} is the greatest."
+elsif b > a && b > c
+  puts "#{b} is the greatest."
+else
+  puts "#{c} is the greatest."
+end
+
+            #6)ODD NUMBERS FROM 10 TO 1
+
+num = 10
+
+while num >= 1
+  if num % 2 != 0
+    puts num
+  end
+  num -= 1
+end
+
+            #7)one of THEM IS 20 OTHER WISE RETURN THEIR SUM
+
+def check_integers(a, b)
+  if a == 20 || b == 20
+    return true
+  else
+    return a + b
+  end
+end
+
+puts "Enter first number:"
+x = gets.to_i
+
+puts "Enter second number:"
+y = gets.to_i
+
+result = check_integers(x, y)
+
+puts "Result: #{result}"
+
+            #8)2 TEMPARATURES AND RETURN TRUE GREATER THAN 100
+
+def check_temps(temp1, temp2)
+ return (temp1 < 0 && temp2 > 100) || (temp2 < 0 && temp1 > 100)
+end
+
+puts "Enter first temperature:"
+temp1 = gets.to_i
+
+puts "Enter second temperature:"
+temp2 = gets.to_i
+
+result = check_temps(temp1, temp2)
+puts "Result: #{result}"
+
+            #9)ELEMENTS OF GIVEN ARRAY
+
+# Create array
+puts "Enter elements (space separated):"
+arr = gets.chomp.split.map(&:to_i)
+
+# Display array
+puts "Array elements: #{arr}"
+
+# PUSH (add at end)
+puts "Enter element to push:"
+val = gets.to_i
+arr.push(val)
+puts "After push: #{arr}"
+
+# POP (remove last element)
+arr.pop
+puts "After pop: #{arr}"
+
+# UNSHIFT (add at beginning)
+puts "Enter element to unshift:"
+val2 = gets.to_i
+arr.unshift(val2)
+puts "After unshift: #{arr}"
+
+# SHIFT (remove first element)
+arr.shift
+puts "After shift: #{arr}"
+
+# INSERT (at index)
+puts "Enter index to insert:"
+index = gets.to_i
+puts "Enter value:"
+value = gets.to_i
+arr.insert(index, value)
+puts "After insert: #{arr}"
+
+# DELETE (by value)
+puts "Enter element to delete:"
+del = gets.to_i
+arr.delete(del)
+puts "After delete: #{arr}"
+
+# Traverse array
+puts "Traversing array:"
+arr.each do |element|
+  puts element
+end
+
+# Additional operations
+puts "Sorted: #{arr.sort}"
+puts "Reversed: #{arr.reverse}"
+puts "Length: #{arr.length}"
+puts "Sum: #{arr.sum}"
+
+            #10)SUBJECT NAME AND MARKS STUDENT STORED IN HASH
+student_marks = {}
+
+puts "Enter number of subjects:"
+n = gets.to_i
+
+for i in 1..n
+  puts "Enter subject name:"
+  subject = gets.chomp
+
+  puts "Enter marks:"
+  marks = gets.to_i
+
+  student_marks[subject] = marks
+end
+
+total = 0
+student_marks.each do |sub, mark|
+  total += mark
+end
+
+puts "Student Marks: #{student_marks}"
+puts "Total Marks: #{total}"    
+                
+                
                 #1)FACTORIAL.TCL
 
 puts "Enter a number:"
@@ -181,7 +389,7 @@ if {![string is integer -strict $delIdx] || $delIdx < 0 || $delIdx >= [llength $
     set list1 [lreplace $list1 $delIdx $delIdx]
     puts "List after deletion: $list1"
 }
-                    #5)comparing the file modified times
+                   # #5)comparing the file modified times
 
 puts "Enter first file name:"
 set file1 [gets stdin]
@@ -213,7 +421,7 @@ if {$t1 > $t2} {
     puts "Both files have same modified time"
 }
 
-            #6)TRANSLATE TO NATIVE FORMAT
+              #6)TRANSLATE TO NATIVE FORMAT
 puts "Enter source file name:"
 set source [gets stdin]
 
@@ -238,243 +446,126 @@ close $outFile
 
 puts "File copied successfully and translated to native format."
 
+                        # PERL
+                        #GREATEST NUMBER AMONG THREE
+print "Enter x value: ";
+$x = <STDIN>;
+chomp($x);
 
+print "Enter y value: ";
+$y = <STDIN>;
+chomp($y);
 
-            # RUBY->CREATE A NEW STRING COPIES OF GIVEN STRING
+print "Enter z value: ";
+$z = <STDIN>;
+chomp($z);
 
-def string_copies(str, n)
-  return "Invalid input" if n < 0
-  return (Array.new(n, str)).join(" ")   
-end
+if ($x == $y && $y == $z) {
+    print "All numbers are equal: $x\n";
+} else {
+    $largest = $x;
 
-print "Enter a string: "
-input_str = gets.chomp
+    if ($y > $largest) {
+        $largest = $y;
+    }
+    if ($z > $largest) {
+        $largest = $z;
+    }
 
-print "Enter a non-negative integer: "
-n = gets.to_i
+    print "The largest number is: $largest\n";
+}
 
-result = string_copies(input_str, n)
-puts "Result: #{result}"
+                #MULTIPLICATION TABLE FROM 1 TO 10
+sub table {
+    my $n = shift;
 
-                #RADIUS OF A CIRCLE
+    for (my $i = 1; $i <= 10; $i++) {
+        print "$n x $i = ", $n * $i, "\n";
+    }
+    print "\n";
+}
 
-print "Enter radius: "
-radius = gets.to_f
+# Main program
+for (my $num = 1; $num <= 10; $num++) {
+    print "Multiplication Table for $num:\n";
+    table($num);
+}
 
-perimeter = 2 * Math::PI * radius
-area = Math::PI * radius * radius
+                        #LIST AMNUPULATING FUNCTIONS SHIFT,UNSHIFT,PUSH
+@numbers = (10, 20, 30, 40);
 
-puts "Perimeter: #{perimeter.round(2)}"
-puts "Area: #{area.round(2)}"
+print "Original list: @numbers\n";
 
-                        #3)FIRST NAME LAST NAME REVERSE ORDER WITH SPACES
-print "Enter your first name: "
-first_name = gets.chomp
+$shifted = shift @numbers;
+print "After shift (removed $shifted): @numbers\n";
 
-print "Enter your last name: "
-last_name = gets.chomp
+unshift @numbers, 5;
+print "After unshift: @numbers\n";
 
-full_name = first_name + last_name
+push @numbers, 50;
+print "After push: @numbers\n";
 
-result = full_name.reverse.chars.join(" ")
+splice(@numbers, 2, 0, 25);  
+print "After insert: @numbers\n";
 
-puts "Reversed: #{result}"
+                            #substiute a word with another word
+print "Enter a string: ";
+$sentence = <STDIN>;
+chomp($sentence);
 
-                #4)extension of file name
+print "Enter word to replace: ";
+$old = <STDIN>;
+chomp($old);
 
-print "Enter a filename: "
-f_name = gets.chomp
+print "Enter new word: ";
+$new = <STDIN>;
+chomp($new);
 
-extension = File.extname(f_name)
+$sentence =~ s/\b$old\b/$new/;
 
-full_path = File.expand_path(f_name)
+print "Modified String: $sentence\n";
 
-if File.exist?(f_name)
-  status = "File exists"
-else
-  status = "File does not exist"
-end
+                            #IP ADDRESS
 
-puts "File name: #{f_name}"
-puts "File extension: #{extension}"
-puts status
-puts "File path: #{full_path}"
+print "Enter an IP address: ";
+$ip = <STDIN>; chomp($ip);
 
-                #5)greatest of three numbers
-puts "Enter three numbers:"
-a = gets.to_i
-b = gets.to_i
-c = gets.to_i
+print "Enter an Email address: ";
+$email = <STDIN>; chomp($email);
 
-if a == b && b == c
-  puts "All numbers are equal."
-elsif a == b && a > c
-  puts "#{a} and #{b} are equal and greatest."
-elsif a == c && a > b
-  puts "#{a} and #{c} are equal and greatest."
-elsif b == c && b > a
-  puts "#{b} and #{c} are equal and greatest."
-elsif a > b && a > c
-  puts "#{a} is the greatest."
-elsif b > a && b > c
-  puts "#{b} is the greatest."
-else
-  puts "#{c} is the greatest."
-end
+@parts = split(/\./, $ip);
 
-            #6)ODD NUMBERS FROM 10 TO 1
+if (@parts == 4 &&
+    $parts[0] =~ /^\d+$/ && $parts[0] <= 255 &&
+    $parts[1] =~ /^\d+$/ && $parts[1] <= 255 &&
+    $parts[2] =~ /^\d+$/ && $parts[2] <= 255 &&
+    $parts[3] =~ /^\d+$/ && $parts[3] <= 255) {
 
-num = 10
+    print "Valid IP address\n";
+} else {
+    print "Invalid IP address\n";
+}
 
-while num >= 1
-  if num % 2 != 0
-    puts num
-  end
-  num -= 1
-end
+if ($email =~ /^[^@]+@[^@]+\.[^@]+$/) {
+    print "Valid Email address\n";
+} else {
+    print "Invalid Email address\n";
+}
 
-            #7)one of THEM IS 20 OTHER WISE RETURN THEIR SUM
+                        #print file in reverse using COMMAND LINE ARGU
 
-def check_integers(a, b)
-  if a == 20 || b == 20
-    return true
-  else
-    return a + b
-  end
-end
+use strict;
+use warnings;
 
+if (@ARGV != 1) {
+    die "Usage: perl reverse.pl <filename>\n";
+}
 
-puts "Enter first number:"
-input1 = gets.chomp
+my $file = $ARGV[0];
 
-puts "Enter second number:"
-input2 = gets.chomp
+open(my $fh, "<", $file) or die "Cannot open file '$file': $!";
 
-if !(input1 =~ /^-?\d+$/) || !(input2 =~ /^-?\d+$/)
-  puts "Please enter valid integers."
-  exit
-end
+my @lines = <$fh>;
+close($fh);
 
-x = input1.to_i
-y = input2.to_i
-
-result = check_integers(x, y)
-
-puts "Result: #{result}"
-
-            #8)2 TEMPARATURES AND RETURN TRUE GREATER THAN 100
-
-def check_temps(temp1, temp2)
- return (temp1 < 0 && temp2 > 100) || (temp2 < 0 && temp1 > 100)
-end
-
-puts "Enter first temperature:"
-temp1 = gets.to_i
-
-puts "Enter second temperature:"
-temp2 = gets.to_i
-
-result = check_temps(temp1, temp2)
-puts "Result: #{result}"
-
-            #9)ELEMENTS OF GIVEN ARRAY
-
-# Create array
-puts "Enter elements (space separated):"
-arr = gets.chomp.split.map(&:to_i)
-
-# Display array
-puts "Array elements: #{arr}"
-
-# PUSH (add at end)
-puts "Enter element to push:"
-val = gets.to_i
-arr.push(val)
-puts "After push: #{arr}"
-
-# POP (remove last element)
-arr.pop
-puts "After pop: #{arr}"
-
-# UNSHIFT (add at beginning)
-puts "Enter element to unshift:"
-val2 = gets.to_i
-arr.unshift(val2)
-puts "After unshift: #{arr}"
-
-# SHIFT (remove first element)
-arr.shift
-puts "After shift: #{arr}"
-
-# INSERT (at index)
-puts "Enter index to insert:"
-index = gets.to_i
-puts "Enter value:"
-value = gets.to_i
-arr.insert(index, value)
-puts "After insert: #{arr}"
-
-# DELETE (by value)
-puts "Enter element to delete:"
-del = gets.to_i
-arr.delete(del)
-puts "After delete: #{arr}"
-
-# Traverse array
-puts "Traversing array:"
-arr.each do |element|
-  puts element
-end
-
-# Additional operations
-puts "Sorted: #{arr.sort}"
-puts "Reversed: #{arr.reverse}"
-puts "Length: #{arr.length}"
-puts "Sum: #{arr.sum}"
-
-            #10)SUBJECT NAME AND MARKS STUDENT STORED IN HASH
-student_marks = {}
-
-puts "Enter number of subjects:"
-n = gets.to_i
-
-# Check if valid number of subjects
-if n <= 0
-  puts "Invalid number of subjects."
-  exit
-end
-
-# Input subject and marks
-for i in 1..n
-  puts "Enter subject name:"
-  subject = gets.chomp
-
-  puts "Enter marks:"
-  marks_input = gets.chomp
-
-  # Validate marks (must be number)
-  if !(marks_input =~ /^\d+$/)
-    puts "Invalid marks. Enter numbers only."
-    exit
-  end
-
-  marks = marks_input.to_i
-
-  # Check marks range
-  if marks < 0 || marks > 100
-    puts "Marks should be between 0 and 100."
-    exit
-  end
-
-  student_marks[subject] = marks
-end
-
-# Calculate total
-total_marks = 0
-student_marks.each do |subject, marks|
-  total_marks += marks
-end
-
-# Output
-puts "Student Marks: #{student_marks}"
-puts "Total Marks: #{total_marks}"
+print reverse @lines;
